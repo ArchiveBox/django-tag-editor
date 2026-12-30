@@ -1,11 +1,11 @@
 import json
 
 from django import forms
-from django.contrib.auth.models import Permission
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import path
 from django.views.decorators.http import require_POST
+from projects.models import Project
 from taggit.models import Tag, TaggedItem
 
 from django_tag_editor.widgets import InlineTagEditorWidget, TagEditorWidget
@@ -16,35 +16,35 @@ class TagForm(forms.Form):
 
 
 def edit(request):
-    permission = Permission.objects.get(codename="delete_user")
-    tags = TaggedItem.tags_for(Permission, permission)
+    project = Project.objects.get(name="Django")
+    tags = TaggedItem.tags_for(Project, project)
     form = TagForm(request.POST or None, initial={"tags": tags})
     if form.is_valid():
-        links = TaggedItem.objects.filter(**TaggedItem.lookup_kwargs(permission))
+        links = TaggedItem.objects.filter(**TaggedItem.lookup_kwargs(project))
         names = form.cleaned_data["tags"].split(",")
         links.exclude(tag__name__in=names).delete()
         for name in filter(None, names):
             tag, _ = Tag.objects.get_or_create(name=name)
-            links.get_or_create(tag=tag, **TaggedItem.lookup_kwargs(permission))
-        return redirect("/permissions/")
-    return render(request, "tags.html", {"form": form, "permission": permission})
+            links.get_or_create(tag=tag, **TaggedItem.lookup_kwargs(project))
+        return redirect("/projects/")
+    return render(request, "tags.html", {"form": form, "project": project})
 
 
-def permissions(request):
+def projects(request):
     rows = []
-    items = Permission.objects.filter(content_type__model="user").order_by("pk")
+    items = Project.objects.all().order_by("pk")
     if tag_id := request.GET.get("tag"):
-        links = TaggedItem.objects.filter(content_type__model="permission", tag_id=tag_id)
+        links = TaggedItem.objects.filter(content_type__model="project", tag_id=tag_id)
         items = items.filter(pk__in=links.values("object_id"))
     media = forms.Media()
     for item in items:
-        tags = TaggedItem.tags_for(Permission, item)
+        tags = TaggedItem.tags_for(Project, item)
         widget = InlineTagEditorWidget(
             object_id=item.pk,
-            editable=item.codename != "delete_user",
+            editable=item.name != "Django",
             tag_url="?tag=",
-            add_url=f"/permissions/{item.pk}/add/",
-            remove_url=f"/permissions/{item.pk}/remove/",
+            add_url=f"/projects/{item.pk}/add/",
+            remove_url=f"/projects/{item.pk}/remove/",
             autocomplete_url="/tags/",
         )
         media = widget.media
@@ -59,7 +59,7 @@ def suggestions(request):
 
 @require_POST
 def update(request, pk, action):
-    item = get_object_or_404(Permission.objects.exclude(codename="delete_user"), pk=pk)
+    item = get_object_or_404(Project.objects.exclude(name="Django"), pk=pk)
     data = json.loads(request.body)
     if action == "add":
         tag, _ = Tag.objects.get_or_create(name=data["tag_name"])
@@ -71,7 +71,7 @@ def update(request, pk, action):
 
 urlpatterns = [
     path("", edit),
-    path("permissions/", permissions),
+    path("projects/", projects),
     path("tags/", suggestions),
-    path("permissions/<int:pk>/<str:action>/", update),
+    path("projects/<int:pk>/<str:action>/", update),
 ]

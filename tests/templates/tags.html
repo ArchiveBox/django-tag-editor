@@ -1,6 +1,6 @@
 <!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Django permissions</title>
+<title>Python projects</title>
 {{ form.media }}{{ media }}
 <style>
   body { margin: 0; color: #203449; font: 16px system-ui; }
@@ -15,7 +15,7 @@
 </style>
 <main>
 {% if form %}
-  <h1>{{ permission.name }}</h1>
+  <h1>{{ project.name }}</h1>
   <form method="post">
     {% csrf_token %}
     {{ form.tags.label_tag }} {{ form.tags }}
@@ -23,10 +23,10 @@
   </form>
 {% else %}
   {% csrf_token %}
-  <h1>Django permissions</h1>
+  <h1>Python projects</h1>
   <table>
-    {% for permission, editor in rows %}
-      <tr><th>{{ permission.name }}</th><td>{{ editor }}</td></tr>
+    {% for project, editor in rows %}
+      <tr><th>{{ project.name }}</th><td>{{ editor }}</td></tr>
     {% endfor %}
   </table>
 {% endif %}

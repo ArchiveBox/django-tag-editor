@@ -4,7 +4,7 @@ from secrets import token_urlsafe
 SECRET_KEY = token_urlsafe()
 ROOT_URLCONF = "urls"
 INSTALLED_APPS = [
-    "django.contrib.auth",
+    "projects",
     "django.contrib.contenttypes",
     "django.contrib.staticfiles",
     "taggit",

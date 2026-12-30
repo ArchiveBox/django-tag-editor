@@ -4,13 +4,13 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-🏷️ A tag is a label you can attach to several records. Suppose you’re reviewing which actions people can take on user accounts. You can tag both “Can add user” and “Can delete user” with `authentication`, then click that tag to see those permissions together.
+🏷️ You’re choosing a web framework for a Python project. Add a `shortlist` tag to Django and Flask so you can find them together while you compare them. A tag is a label you can reuse across records.
 
 A comma-separated text box works for a few labels. When you edit a whole table, it helps to see each label separately and remove one with a click.
 
 Each tag keeps its color across forms and table rows. Related words share a hue from the [bundled palette](django_tag_editor/static/django_tag_editor/tag-color-hues.js). Other tags get a color from their name.
 
-![Adding tags to a Django permission](docs/images/tags.png)
+![Tagging Django with python, shortlist and web](docs/images/tags.png)
 
 ```sh
 uv add git+https://github.com/ArchiveBox/django-tag-editor.git
@@ -38,17 +38,17 @@ Pass a `TagForm()` instance to your [page template](tests/templates/tags.html) a
 
 Press Enter, Space or comma to add a tag. Backspace in the empty input removes the last tag. After `form.is_valid()` succeeds, your code can save `form.cleaned_data["tags"]` as comma-separated text or split it into individual names.
 
-![Editing tags inline alongside a read-only row](docs/images/inline.png)
+![Django and Flask share the shortlist tag alongside Requests and pytest](docs/images/inline.png)
 
-For immediate saves, render an `InlineTagEditorWidget` per row. Here `permission.pk` is the row’s database ID and `tags` holds its existing tag objects. Include `{{ widget.media }}` and Django’s request protection token, `{% csrf_token %}`, once per page.
+For immediate saves, render an `InlineTagEditorWidget` per row. Here `project.pk` is the row’s database ID and `tags` holds its existing tag objects. Include `{{ widget.media }}` and Django’s request protection token, `{% csrf_token %}`, once per page.
 
 ```python
 from django_tag_editor.widgets import InlineTagEditorWidget
 
 widget = InlineTagEditorWidget(
-    object_id=permission.pk,
-    add_url=f"/permissions/{permission.pk}/add/",
-    remove_url=f"/permissions/{permission.pk}/remove/",
+    object_id=project.pk,
+    add_url=f"/projects/{project.pk}/add/",
+    remove_url=f"/projects/{project.pk}/remove/",
     tag_url="?tag=",
 )
 editor = widget.render("tags", tags)
@@ -56,9 +56,9 @@ editor = widget.render("tags", tags)
 
 Clicking a tag follows `tag_url` with the tag ID appended. Edits send JSON with `tag_name` to add a tag or `tag_id` to remove one. Return `{"success": true}` and include the saved `tag_id` and `tag_name` on addition. Use `editable=False` for read-only rows and check permissions on the server for both actions.
 
-Remove `authentication` from “Can add user” and click the remaining `authentication` tag. The example now shows only the permission to delete a user.
+Once you’ve picked Django, click the × beside `shortlist` on the Flask row. Clicking `shortlist` on Django now shows just your choice.
 
-![The permissions table filtered to the remaining authentication tag](docs/images/filtered.png)
+![The shortlist after removing Flask](docs/images/filtered.png)
 
 For optional autocomplete, install [django-record-picker](https://github.com/ArchiveBox/django-record-picker).
 
