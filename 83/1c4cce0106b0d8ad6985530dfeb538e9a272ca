@@ -1,0 +1,21 @@
+django_tag_editor/static/django_tag_editor/admin-inline-tags.js
+  s_4d5480e7cb9b7a::t_e2c5fd7860c2d9 50-56,66,79
+django_tag_editor/widgets.py
+  s_4d5480e7cb9b7a::t_e2c5fd7860c2d9 430
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "831c4cce0106b0d8ad6985530dfeb538e9a272ca",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
