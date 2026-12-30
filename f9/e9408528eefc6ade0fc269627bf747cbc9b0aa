@@ -1,0 +1,63 @@
+pyproject.toml
+  s_4d5480e7cb9b7a::t_9b335ab57ff95d 1-34
+tests/test_tag_editor.py
+  s_eeff9a43a5d551::t_8922b4250a2154 38-71
+  s_4d5480e7cb9b7a::t_03f13cfd2dc13f 1-37,72-79
+.gitignore
+  s_4d5480e7cb9b7a::t_9b335ab57ff95d 1-6
+LICENSE
+  s_4d5480e7cb9b7a::t_9b335ab57ff95d 1-21
+.github/workflows/tests.yml
+  s_4d5480e7cb9b7a::t_9b335ab57ff95d 1-40
+tests/urls.py
+  s_eeff9a43a5d551::t_8922b4250a2154 19
+  s_4d5480e7cb9b7a::t_c1701290561284 1-18,20-77
+django_tag_editor/tag_colors.py
+  s_4d5480e7cb9b7a::t_1ddc51fa18b6b8 1-39
+django_tag_editor/static/django_tag_editor/tag-badges.css
+  s_4d5480e7cb9b7a::t_1ddc51fa18b6b8 1-214
+django_tag_editor/static/django_tag_editor/tag-colors.js
+  s_4d5480e7cb9b7a::t_1ddc51fa18b6b8 1-25
+README.md
+  s_4d5480e7cb9b7a::t_9b335ab57ff95d 1
+  s_4d5480e7cb9b7a::t_a0c4bbc39624ed 2-48
+django_tag_editor/static/django_tag_editor/admin-inline-tags.js
+  s_4d5480e7cb9b7a::t_1ddc51fa18b6b8 1-161
+tests/settings.py
+  s_4d5480e7cb9b7a::t_1ddc51fa18b6b8 6-13
+  s_4d5480e7cb9b7a::t_9b335ab57ff95d 1-5,14-18
+  s_4d5480e7cb9b7a::t_8173fd9b00e9bd 19
+django_tag_editor/static/django_tag_editor/tag-color-hues.js
+  s_4d5480e7cb9b7a::t_1ddc51fa18b6b8 1-18
+django_tag_editor/widgets.py
+  s_4d5480e7cb9b7a::t_1ddc51fa18b6b8 1-378,380-434
+  s_4d5480e7cb9b7a::t_43fa636bc61365 379
+tests/templates/tags.html
+  s_4d5480e7cb9b7a::t_4e06d80dcff1e0 1-33
+uv.lock
+  s_4d5480e7cb9b7a::t_c30e99f463dc5e 1-316
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f9e9408528eefc6ade0fc269627bf747cbc9b0aa",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    },
+    "s_eeff9a43a5d551": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b9b3-db92-77c2-951e-24d23c5317cb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
