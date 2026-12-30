@@ -109,6 +109,43 @@
     color: light-dark(#94a3b8, var(--muted, #94a3b8));
 }
 
+/* Keep Django admin action controls on one line. */
+body.change-list #changelist .actions .tag-editor-container {
+    padding: 2px 6px;
+    min-height: 24px;
+    height: 24px;
+    width: 160px;
+    max-width: 160px;
+    flex: 0 0 160px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 4px;
+}
+
+.actions .tag-pills {
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+
+.actions .tag-pill {
+    padding: 1px 6px 1px 8px;
+    font-size: 10px;
+}
+
+.actions .tag-inline-input {
+    min-width: 40px;
+    padding: 0;
+    margin: 0;
+    height: auto;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    font-size: 11px;
+}
+
 /* Inline editor for list view - more compact */
 .tag-editor-inline {
     display: inline-flex;

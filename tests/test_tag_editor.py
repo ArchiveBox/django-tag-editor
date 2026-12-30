@@ -5,7 +5,7 @@ from playwright.sync_api import expect, sync_playwright
 from projects.models import Project
 from taggit.models import Tag, TaggedItem
 
-from django_tag_editor.widgets import TagEditorWidget
+from django_tag_editor.widgets import InlineTagEditorWidget, TagEditorWidget
 
 
 def test_tags(live_server):
@@ -71,6 +71,16 @@ def test_tags(live_server):
         page.goto(live_server.url)
         page.locator('[data-tag="shortlist"] button').click()
         expect(page.locator("#id_tags")).to_have_value("python,web")
+        # Saving directly after a paste must retain new tags and the original
+        # spelling of existing ones, even without a trailing Enter.
+        field.fill("shortlist, WEB")
+        if output:
+            page.locator("main").screenshot(path=Path(output) / "pending.png")
+        page.get_by_role("button", name="Save tags").click()
+        expect(readonly.get_by_role("link")).to_have_count(3)
+        expect(readonly.get_by_role("link", name="web", exact=True)).to_be_visible()
+        if output:
+            page.locator("main").screenshot(path=Path(output) / "saved.png")
         assert not errors
         browser.close()
     project = Project.objects.get(name="Django")
@@ -82,3 +92,17 @@ def test_scoped_tags(db):
     widget = TagEditorWidget(queryset=Tag.objects.all())
     assert 'data-tag="shortlist"' in widget.render("tags", [tag.pk])
     assert 'data-tag="shortlist"' not in TagEditorWidget(queryset=Tag.objects.none()).render("tags", [tag.pk])
+
+
+def test_inline_tags(db, django_assert_num_queries):
+    Tag.objects.create(name="Science, Technology & Society")
+    tags = Tag.objects.all()
+    names = [tag.name for tag in tags]
+    # List views have already loaded their tags and can omit IDs on read-only pages.
+    with django_assert_num_queries(0):
+        widget = InlineTagEditorWidget(editable=False)
+        for value in (tags, names):
+            html = widget.render("tags", value)
+            assert html.count('class="tag-pill"') == 1
+            assert ">Science, Technology &amp; Society</span>" in html
+            assert "<a " not in html and "<input" not in html and "<button" not in html

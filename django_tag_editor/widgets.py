@@ -168,14 +168,14 @@ class TagEditorWidget(forms.Widget):
 
             function normalizeTags_{widget_id}(value) {{
                 var rawTags = Array.isArray(value) ? value : String(value || '').split(',');
-                var seen = {{}};
+                var seen = new Set();
                 return rawTags
                     .map(function(tag) {{ return String(tag || '').trim(); }})
                     .filter(function(tag) {{
                         if (!tag) return false;
                         var normalized = tag.toLowerCase();
-                        if (seen[normalized]) return false;
-                        seen[normalized] = true;
+                        if (seen.has(normalized)) return false;
+                        seen.add(normalized);
                         return true;
                     }})
                     .sort(function(a, b) {{
@@ -305,9 +305,18 @@ class TagEditorWidget(forms.Widget):
                 }}
             }});
 
-            document.getElementById('{widget_id}').addEventListener('change', function() {{
-                syncTagEditorFromHidden_{widget_id}();
-            }});
+            var hiddenInput = document.getElementById('{widget_id}');
+            hiddenInput.addEventListener('change', syncTagEditorFromHidden_{widget_id});
+            // A submit button can save a pasted list before Enter creates its
+            // pills. Let the form save it without starting extra API requests.
+            if (!createRedirect && hiddenInput.form) {{
+                hiddenInput.form.addEventListener('submit', function() {{
+                    var input = document.getElementById('{widget_id}_input');
+                    if (!input.value.trim()) return;
+                    setTags_{widget_id}(hiddenInput.value + ',' + input.value);
+                    input.value = '';
+                }});
+            }}
 
             window.handleTagKeydown_{widget_id} = function(event) {{
                 var input = event.target;
@@ -390,10 +399,15 @@ class InlineTagEditorWidget(TagEditorWidget):
 
     def render(self, name, value, attrs=None, renderer=None):
         """Render inline tag editor with AJAX save."""
-        if isinstance(value, (BaseManager, QuerySet)):
-            tags = value.all()
-        elif isinstance(value, (list, tuple)) and value and isinstance(value[0], Model):
-            tags = value
+        # Manager.all() uses prefetched rows. QuerySet.all() would discard
+        # those same rows and run another query for each editor on the page.
+        if isinstance(value, BaseManager):
+            value = value.all()
+        if isinstance(value, QuerySet) or (isinstance(value, (list, tuple)) and value and isinstance(value[0], Model)):
+            tags = ((tag.name, tag.pk) for tag in sorted(value, key=lambda tag: tag.name.lower()))
+        elif not self.editable and isinstance(value, (list, tuple)):
+            # Preserve the supplied order and commas inside individual names.
+            tags = ((name, None) for name in value)
         else:
             tags = ()
 
@@ -403,17 +417,16 @@ class InlineTagEditorWidget(TagEditorWidget):
         # Each pill already carries the tag identity. The editor reads those
         # pills on interaction, so the list needs no duplicate JSON for editing.
         pills = []
-        for tag in sorted(tags, key=lambda tag: tag.name.lower()):
-            tag_name = self._escape(tag.name)
+        for label, pk in tags:
+            tag_name = self._escape(label)
             remove_button = '<button type="button" class="tag-remove-btn">&times;</button>' if self.editable else ""
             link = f'<span class="tag-link" title="{tag_name}">{tag_name}</span>'
-            if self.tag_url:
-                url = self._escape(str(self.tag_url) + quote(str(tag.pk), safe=""))
+            if self.tag_url and pk is not None:
+                url = self._escape(str(self.tag_url) + quote(str(pk), safe=""))
                 link = f'<a href="{url}" class="tag-link" title="{tag_name}">{tag_name}</a>'
+            identity = f' data-tag="{tag_name}" data-tag-id="{self._escape(pk)}"' if pk is not None else ""
             pills.append(
-                f'<span class="tag-pill" data-tag="{tag_name}" data-tag-id="{self._escape(tag.pk)}" style="{tag_color_style(tag.name)}">'
-                f"{link}"
-                f"{remove_button}</span>",
+                f'<span class="tag-pill"{identity} style="{tag_color_style(label)}">{link}{remove_button}</span>',
             )
 
         input_html = ""
@@ -426,11 +439,11 @@ class InlineTagEditorWidget(TagEditorWidget):
 
         readonly_class = "" if self.editable else " readonly"
         html = (
-            f'<span id="{widget_id}_container" class="tag-editor-inline{readonly_class}" '
+            f'<span class="tags-inline-editor"><span id="{widget_id}_container" class="tag-editor-inline{readonly_class}" '
             f'data-object-id="{self._escape(self.object_id)}" '
             f'data-add-url="{self._escape(self.add_url)}" data-remove-url="{self._escape(self.remove_url)}" '
             f'data-tag-url="{self._escape(self.tag_url)}" data-readonly="{int(not self.editable)}">'
-            f'<span id="{widget_id}_pills" class="tag-pills-inline">{"".join(pills)}</span>{input_html}</span>'
+            f'<span id="{widget_id}_pills" class="tag-pills-inline">{"".join(pills)}</span>{input_html}</span></span>'
         )
         return mark_safe(html)
 
