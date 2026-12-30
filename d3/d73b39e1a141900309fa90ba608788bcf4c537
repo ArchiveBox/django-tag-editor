@@ -1,0 +1,22 @@
+tests/test_tag_editor.py
+  s_4d5480e7cb9b7a::t_c0a5af45fb0f71 66-67
+README.md
+  s_4d5480e7cb9b7a::t_c0a5af45fb0f71 7-9,59-61
+  s_4d5480e7cb9b7a::t_beb97a04c021e0 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d3d73b39e1a141900309fa90ba608788bcf4c537",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
