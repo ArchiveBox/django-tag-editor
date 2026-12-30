@@ -4,17 +4,43 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-🏷️ You’re choosing a web framework for a Python project. Add a `shortlist` tag to Django and Flask so you can find them together while you compare them. A tag is a label you can reuse across records.
-
-A comma-separated text box works for a few labels. When you edit a whole table, it helps to see each label separately and remove one with a click.
-
-Each tag keeps its color across forms and table rows. Related words share a hue from the [bundled palette](django_tag_editor/static/django_tag_editor/tag-color-hues.js). Other tags get a color from their name.
+🏷️ Edit tags in a Django form or directly in a table. Save the whole form at once or save individual changes as you edit several rows. Each tag keeps the same color across views, making shared labels easy to spot.
 
 ![Tagging Django with python, shortlist and web](docs/images/tags.png)
 
-```sh
-uv add git+https://github.com/ArchiveBox/django-tag-editor.git
-```
+1. **Install**
+
+   ```sh
+   uv add git+https://github.com/ArchiveBox/django-tag-editor.git
+   ```
+
+2. **`settings.py`**
+
+   ```python
+   INSTALLED_APPS += ["django_tag_editor"]
+   ```
+
+3. **`forms.py`**
+
+   ```python
+   from django import forms
+   from django_tag_editor.widgets import TagEditorWidget
+
+
+   class TagForm(forms.Form):
+       tags = forms.CharField(required=False, widget=TagEditorWidget())
+   ```
+
+4. **[Form template](tests/templates/tags.html)**
+
+   ```html
+   {{ form.media }}
+   <form method="post">
+     {% csrf_token %}
+     {{ form.tags }}
+     <button type="submit">Save tags</button>
+   </form>
+   ```
 
 ```mermaid
 flowchart LR
@@ -23,49 +49,48 @@ flowchart LR
     B --> D["Inline editor"]
 ```
 
-In a Django web project, add `"django_tag_editor"` to the `INSTALLED_APPS` list in `settings.py`. A Django field handles submitted data. Its **widget** controls how people edit that data in the browser.
-
-```python
-from django import forms
-from django_tag_editor.widgets import TagEditorWidget
-
-
-class TagForm(forms.Form):
-    tags = forms.CharField(required=False, widget=TagEditorWidget())
-```
-
-Pass a `TagForm()` instance to your [page template](tests/templates/tags.html) as `form`. Include `{{ form.media }}` to load the styles and scripts, then `{{ form.tags }}` to show the editor.
-
-Press Enter, Space or comma to add a tag. Backspace in the empty input removes the last tag. After `form.is_valid()` succeeds, your code can save `form.cleaned_data["tags"]` as comma-separated text or split it into individual names.
+- **Enter**, **Space** or **comma** adds a tag. **Backspace** in an empty input removes the last tag.
+- `form.cleaned_data["tags"]` contains the validated names as comma-separated text.
+- Related words share a hue from the [bundled palette](django_tag_editor/static/django_tag_editor/tag-color-hues.js).
 
 ![Django and Flask share the shortlist tag alongside Requests and pytest](docs/images/inline.png)
 
-For immediate saves, render an `InlineTagEditorWidget` per row. Here `project.pk` is the row’s database ID and `tags` holds its existing tag objects. Include `{{ widget.media }}` and Django’s request protection token, `{% csrf_token %}`, once per page.
+1. **`views.py` · optional [inline editing](tests/urls.py)**
 
-```python
-from django_tag_editor.widgets import InlineTagEditorWidget
+   ```python
+   from django_tag_editor.widgets import InlineTagEditorWidget
 
-widget = InlineTagEditorWidget(
-    object_id=project.pk,
-    add_url=f"/projects/{project.pk}/add/",
-    remove_url=f"/projects/{project.pk}/remove/",
-    tag_url="?tag=",
-)
-editor = widget.render("tags", tags)
-```
+   widget = InlineTagEditorWidget(
+       object_id=record.pk,
+       add_url=add_url,
+       remove_url=remove_url,
+       tag_url="?tag=",
+   )
+   editor = widget.render("tags", tags)
+   ```
 
-Clicking a tag follows `tag_url` with the tag ID appended. Edits send JSON with `tag_name` to add a tag or `tag_id` to remove one. Return `{"success": true}` and include the saved `tag_id` and `tag_name` on addition. Use `editable=False` for read-only rows and check permissions on the server for both actions.
+2. **Table template**
 
-Once you’ve picked Django, click the × beside `shortlist` on the Flask row. Clicking `shortlist` on Django now shows just your choice.
+   ```html
+   {{ widget.media }}
+   {% csrf_token %}
+   {{ editor }}
+   ```
+
+- `add_url` receives JSON with `tag_name`. Return `{"success": true, "tag_id": 1, "tag_name": "python"}` with the saved ID and name.
+- `remove_url` receives `tag_id`. Return `{"success": true}` after removal.
+- `editable=False` hides editing controls. Both endpoints must check permissions.
+- `tag_url` links each tag to a filtered view by appending the tag ID.
 
 ![The shortlist after removing Flask](docs/images/filtered.png)
 
-For optional autocomplete, install [django-record-picker](https://github.com/ArchiveBox/django-record-picker).
+- **Optional autocomplete** · [django-record-picker](https://github.com/ArchiveBox/django-record-picker)
+  - `settings.py` · `INSTALLED_APPS += ["django_record_picker"]`
+  - `forms.py` · `TagEditorWidget(autocomplete_url="/tags/")`
+  - The endpoint receives `q` and returns `choices` with `id` and `name` for each match.
 
-```sh
-uv add git+https://github.com/ArchiveBox/django-record-picker.git
-```
+  ```sh
+  uv add git+https://github.com/ArchiveBox/django-record-picker.git
+  ```
 
-Add `"django_record_picker"` to `INSTALLED_APPS` and pass `autocomplete_url="/tags/"` to either widget. The server receives the search text as `q` and returns `choices` with an `id` and `name` for each match.
-
-The [working example](tests/urls.py) uses [django-taggit on PyPI](https://pypi.org/project/django-taggit/) ([GitHub](https://github.com/django-commons/django-taggit)) to store tags and their links to records. See [Django’s widget guide](https://docs.djangoproject.com/en/5.2/ref/forms/widgets/) for how forms render controls and [ArchiveBox’s snapshot list](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/core/admin_snapshots.py) for editable and read-only tags on saved web pages.
+[Django widgets](https://docs.djangoproject.com/en/5.2/ref/forms/widgets/) · [ArchiveBox inline tags](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/core/admin_snapshots.py) · django-taggit ([PyPI](https://pypi.org/project/django-taggit/), [GitHub](https://github.com/django-commons/django-taggit))
