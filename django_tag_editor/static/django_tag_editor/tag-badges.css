@@ -212,3 +212,73 @@
 .tag-remove-btn::after {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
+
+#result_list .tag-pills-inline.library-tags-expanded{max-height:none}.library-tags-toggle{border:0;background:none;color:var(--library-accent,#a51c50);padding:4px 0;font-size:9px;cursor:pointer}.library-tags-toggle[hidden]{display:none}
+/* Bound compact tag rows with CSS, without per-row layout reads in JavaScript. */
+.change-list :is(#result_list:not(.library-tag-fit), .cards) .tag-editor-inline:not(:focus-within) .tag-pills-inline:not(.library-tags-expanded) .tag-pill:nth-child(n+3){display:none}
+.change-list :is(#result_list, .cards) .tag-pills-inline:not(.library-tags-expanded) .tag-pill{flex:0 1 auto;min-width:0;max-width:180px}
+.change-list :is(#result_list, .cards) .tag-pills-inline:not(.library-tags-expanded) .tag-link{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.change-list :is(#result_list, .cards) .tag-editor-inline:focus-within .tag-pills-inline{flex-wrap:wrap;max-height:none;overflow:visible}
+
+
+/* The table layout shares space between Title and Tags. */
+#result_list.library-tag-fit th.column-tags_inline {
+  box-sizing: border-box;
+  width: var(--library-tags-width);
+  max-width: none;
+}
+#result_list.library-tag-fit td.field-tags_inline {
+  max-width: none;
+}
+#result_list.library-tag-fit td.field-tags_inline .tags-inline-editor {
+  display: block;
+  /* The measured track sets the budget. An ellipsized first label must not
+     raise the table's intrinsic minimum and steal width back from Title. */
+  contain: inline-size;
+  margin: 0;
+}
+#result_list.library-tag-fit td.field-tags_inline .tag-editor-inline {
+  display: flex;
+  width: 100%;
+  max-width: none;
+}
+#result_list.library-tag-fit .tag-editor-inline:not(:has(input:focus, .tag-remove-btn:focus, .library-tags-expanded)),
+#result_list.library-tag-fit .tag-editor-inline:not(:has(input:focus, .tag-remove-btn:focus)) .tag-pills-inline:not(.library-tags-expanded) {
+  flex-wrap: nowrap;
+}
+#result_list.library-tag-fit .tag-editor-inline:not(:has(input:focus, .tag-remove-btn:focus)) .tag-pills-inline:not(.library-tags-expanded) {
+  max-height: none;
+  overflow: hidden;
+}
+#result_list.library-tag-fit .tag-pills-inline:not(.library-tags-expanded) .tag-pill {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+#result_list.library-tag-fit .tag-pills-inline .tag-pill[hidden] {
+  display: none;
+}
+#result_list.library-tag-fit .library-tags-toggle {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+/* Measure unwrapped pills and the counter without changing any table track. */
+#result_list.library-tag-measuring td.field-tags_inline .tag-pills-inline,
+#result_list.library-tag-measuring td.field-tags_inline .library-tags-toggle {
+  position: absolute;
+  visibility: hidden;
+  width: max-content;
+  max-width: none;
+}
+#result_list.library-tag-measuring .tag-pills-inline .tag-pill[hidden] {
+  display: inline-flex;
+}
+#result_list.library-tag-measuring .tag-pills-inline .tag-pill {
+  flex: none;
+  max-width: 180px;
+  white-space: nowrap;
+}
+
+.library-tag-label{padding:1px 6px;border:1px solid var(--tag-border);border-radius:5px;background:var(--tag-bg);color:var(--tag-fg)}
+.library-tag-rename-field

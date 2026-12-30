@@ -5,7 +5,7 @@ from urllib.parse import quote
 from django import forms
 from django.db.models import Model, QuerySet
 from django.db.models.manager import BaseManager
-from django.utils.html import escape
+from django.utils.html import escape, format_html
 from django.utils.safestring import mark_safe
 
 from .tag_colors import tag_color_style
@@ -148,7 +148,7 @@ class TagEditorWidget(forms.Widget):
         <script>
         (function() {{
             var createRedirect = {create_redirect};
-            var createUrl = {self._json_for_inline_script(self.create_url)};
+            var createUrl = {self._json_for_inline_script(str(self.create_url) if self.create_url else None)};
             var currentTags_{widget_id} = {tags_json};
 
             window.focusTagInput_{widget_id} = function(event) {{
@@ -433,3 +433,21 @@ class InlineTagEditorWidget(TagEditorWidget):
             f'<span id="{widget_id}_pills" class="tag-pills-inline">{"".join(pills)}</span>{input_html}</span>'
         )
         return mark_safe(html)
+
+
+def tag_rename_input(name, change_url, rename_url, max_length):
+    return format_html(
+        '<span class="tag-inline-cell" data-tag-rename-url="{}">'
+        '<a class="tag-inline-name" href="{}">{}</a>'
+        '<button type="button" class="tag-inline-pencil" aria-label="Rename tag {}" title="Rename tag">'
+        '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="m15 5 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/></svg></button>'
+        '<input class="tag-inline-input" type="text" maxlength="{}" aria-label="Tag name" autocomplete="off" hidden>'
+        '<span class="tag-inline-error" role="alert" hidden></span></span>',
+        rename_url,
+        change_url,
+        name,
+        name,
+        max_length,
+    )

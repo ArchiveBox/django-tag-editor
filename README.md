@@ -93,4 +93,4 @@ flowchart LR
   uv add git+https://github.com/ArchiveBox/django-record-picker.git
   ```
 
-[Django widgets](https://docs.djangoproject.com/en/5.2/ref/forms/widgets/) · [ArchiveBox inline tags](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/core/admin_snapshots.py) · django-taggit ([PyPI](https://pypi.org/project/django-taggit/), [GitHub](https://github.com/django-commons/django-taggit))
+[Django widgets](https://docs.djangoproject.com/en/5.2/ref/forms/widgets/) · django-taggit ([PyPI](https://pypi.org/project/django-taggit/), [GitHub](https://github.com/django-commons/django-taggit))
