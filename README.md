@@ -94,3 +94,39 @@ flowchart LR
   ```
 
 [Django widgets](https://docs.djangoproject.com/en/5.2/ref/forms/widgets/) · django-taggit ([PyPI](https://pypi.org/project/django-taggit/), [GitHub](https://github.com/django-commons/django-taggit))
+
+## API Reference
+
+[`TagEditorWidget`](#tageditorwidget) · [`InlineTagEditorWidget`](#inlinetageditorwidget)
+
+### `TagEditorWidget`
+
+[`from django_tag_editor.widgets import TagEditorWidget`](django_tag_editor/widgets.py#L14)
+
+Use this widget on a Django text field to edit colored tags in a form.
+
+Django displays the current tag names. As tags change, the browser updates a comma-separated field that your form
+validates and saves on submit. Set `autocomplete_url` for suggestions or `create_url` to save new tags as they are added.
+
+```python
+TagEditorWidget(
+    attrs=None, *, queryset=None, autocomplete_url=None, create_url=None,
+    create_redirect=None, single_name=False,
+)
+```
+
+### `InlineTagEditorWidget`
+
+[`from django_tag_editor.widgets import InlineTagEditorWidget`](django_tag_editor/widgets.py#L367)
+
+Use one editor per table row to save changes without submitting a form.
+
+Pass the record's `object_id` and render its current tags. The browser posts a tag name to `add_url` or a tag ID to
+`remove_url`. Your views check permissions and save each change. Set `editable=False` for a read-only row.
+
+```python
+InlineTagEditorWidget(
+    attrs=None, *, object_id=None, editable=True, add_url=None,
+    remove_url=None, tag_url=None, autocomplete_url=None,
+)
+```

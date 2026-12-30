@@ -12,12 +12,10 @@ from .tag_colors import tag_color_style
 
 
 class TagEditorWidget(forms.Widget):
-    """
-    A widget that renders tags as clickable pills with inline editing.
-    - Displays existing tags alphabetically as styled pills with X remove button
-    - Text input with HTML5 datalist for autocomplete suggestions
-    - Press Enter or Space to create new tags (auto-creates if doesn't exist)
-    - Uses AJAX for autocomplete and tag creation
+    """Use this widget on a Django text field to edit colored tags in a form.
+
+    Django displays the current tag names. As tags change, the browser updates a comma-separated field that your form
+    validates and saves on submit. Set `autocomplete_url` for suggestions or `create_url` to save new tags as they are added.
     """
 
     template_name = ""  # We render manually
@@ -43,18 +41,18 @@ class TagEditorWidget(forms.Widget):
         return f'data-picker-suggestions="{self._escape(self.autocomplete_url)}"' if self.autocomplete_url else ""
 
     def _escape(self, value):
-        """Escape HTML entities in value."""
+        # Escape HTML entities in the value.
         return escape(str(value)) if value else ""
 
     def _normalize_id(self, value):
-        """Normalize IDs for HTML + JS usage (letters, digits, underscore; JS-safe start)."""
+        # Use letters, digits and underscores with a valid JavaScript identifier start.
         normalized = re.sub(r"[^A-Za-z0-9_]", "_", str(value))
         if not normalized or not re.match(r"[A-Za-z_]", normalized):
             normalized = f"t_{normalized}"
         return normalized
 
     def _json_for_inline_script(self, value):
-        """Serialize JSON so it cannot close the surrounding inline <script> tag."""
+        # Serialize JSON so it cannot close the surrounding inline <script> tag.
         return json.dumps(value).translate(
             {
                 ord(">"): "\\u003E",
@@ -64,20 +62,8 @@ class TagEditorWidget(forms.Widget):
         )
 
     def render(self, name, value, attrs=None, renderer=None):
-        """
-        Render the tag editor widget.
-
-        Args:
-            name: Field name
-            value: Can be:
-                - QuerySet of Tag objects (from M2M field)
-                - List of tag names
-                - Comma-separated string of tag names
-                - None
-            attrs: HTML attributes
-            renderer: Not used
-        """
-        # Parse value to get list of tag names
+        # Django can supply a related manager, a queryset, a list of tag names or IDs,
+        # comma-separated names or no value. Normalize these before drawing the labels.
         tags = []
         if value:
             if isinstance(value, (BaseManager, QuerySet)):
@@ -379,9 +365,10 @@ class TagEditorWidget(forms.Widget):
 
 
 class InlineTagEditorWidget(TagEditorWidget):
-    """
-    Inline version of TagEditorWidget for use in list views.
-    Includes AJAX save functionality for immediate persistence.
+    """Use one editor per table row to save changes without submitting a form.
+
+    Pass the record's `object_id` and render its current tags. The browser posts a tag name to `add_url` or a tag ID to
+    `remove_url`. Your views check permissions and save each change. Set `editable=False` for a read-only row.
     """
 
     class Media:
@@ -398,7 +385,7 @@ class InlineTagEditorWidget(TagEditorWidget):
         self.tag_url = tag_url
 
     def render(self, name, value, attrs=None, renderer=None):
-        """Render inline tag editor with AJAX save."""
+        # Return HTML for the row's tags. Pass model objects with a `name` and primary key, or plain names for a read-only row.
         # Manager.all() uses prefetched rows. QuerySet.all() would discard
         # those same rows and run another query for each editor on the page.
         if isinstance(value, BaseManager):
