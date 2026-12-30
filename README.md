@@ -1,11 +1,22 @@
 # django-tag-editor
 
-Edit tags in a Django form or directly in a list. Each tag keeps the same color as you move between views.
+[![Tests](https://github.com/ArchiveBox/django-tag-editor/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ArchiveBox/django-tag-editor/actions/workflows/tests.yml)
+![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
+
+🏷️ Edit tags in a Django form or directly in a list. Each tag keeps the same color as you move between views. Related words share a hue from the [bundled palette](django_tag_editor/static/django_tag_editor/tag-color-hues.js). Other tags get a color from their name.
 
 ![Adding tags to a Django permission](docs/images/tags.png)
 
 ```sh
 uv add git+https://github.com/ArchiveBox/django-tag-editor.git
+```
+
+```mermaid
+flowchart LR
+    A["Tag name"] --> B["Stable color"]
+    B --> C["Form field"]
+    B --> D["Inline editor"]
 ```
 
 Add `"django_tag_editor"` to `INSTALLED_APPS` and render `{{ form.media }}` with your form.
