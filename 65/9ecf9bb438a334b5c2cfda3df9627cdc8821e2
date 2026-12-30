@@ -1,0 +1,25 @@
+tests/test_tag_editor.py
+  s_4d5480e7cb9b7a::t_2a225a4cddfbb6 8,95-108
+  s_4d5480e7cb9b7a::t_fdd9da95f77adf 74-83
+django_tag_editor/widgets.py
+  s_4d5480e7cb9b7a::t_c33fc8f39d1ca4 171,177-178,308-319
+  s_4d5480e7cb9b7a::t_d2153d3ac2bd78 402-410,420-421,424-425,427,429,442,446
+django_tag_editor/static/django_tag_editor/tag-badges.css
+  s_4d5480e7cb9b7a::t_56bde0ee0d8bf2 112-148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "659ecf9bb438a334b5c2cfda3df9627cdc8821e2",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
