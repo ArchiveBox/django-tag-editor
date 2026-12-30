@@ -1,0 +1,33 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Django permissions</title>
+{{ form.media }}{{ media }}
+<style>
+  body { margin: 0; color: #203449; font: 16px system-ui; }
+  main { padding: 24px; }
+  h1 { margin: 0 0 18px; font-size: 22px; }
+  label { display: block; font-weight: 600; margin-bottom: 8px; }
+  button[type=submit] { background: #245978; color: white; border: 0; border-radius: 5px; margin-top: 16px; padding: 8px 14px; font: inherit; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  td, th { padding: 10px 4px; border-top: 1px solid #d6dde4; }
+  th { width: 10em; font-weight: 500; }
+  @media (max-width: 500px) { th, td { display: block; } td { border: none; padding-top: 0; } }
+</style>
+<main>
+{% if form %}
+  <h1>{{ permission.name }}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.tags.label_tag }} {{ form.tags }}
+    <button type="submit">Save tags</button>
+  </form>
+{% else %}
+  {% csrf_token %}
+  <h1>Django permissions</h1>
+  <table>
+    {% for permission, editor in rows %}
+      <tr><th>{{ permission.name }}</th><td>{{ editor }}</td></tr>
+    {% endfor %}
+  </table>
+{% endif %}
+</main>

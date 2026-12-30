@@ -1,0 +1,34 @@
+[project]
+name = "django-tag-editor"
+version = "0.1.0"
+description = "Tag editor widgets for Django forms and list views"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "django>=5.2",
+]
+
+[project.urls]
+Source = "https://github.com/ArchiveBox/django-tag-editor"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff", "pytest-django", "playwright", "django-taggit", "django-record-picker"]
+
+[build-system]
+requires = ["uv_build>=0.11.11,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.ruff]
+line-length = 140
+
+[tool.pytest.ini_options]
+pythonpath = ["tests"]
+DJANGO_SETTINGS_MODULE = "settings"
+
+[tool.uv.sources]
+django-record-picker = { git = "https://github.com/ArchiveBox/django-record-picker.git", rev = "ca40150b1eb32b855f083a8f40b760204b4f424c" }
