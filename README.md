@@ -4,7 +4,9 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-🏷️ A tag is a label you can attach to several records. In the example below, `security` groups permissions that deserve extra review. A comma-separated text box works for a few labels. When you edit a whole table, it helps to see each label separately and remove one with a click.
+🏷️ A tag is a label you can attach to several records. Suppose you’re reviewing which actions people can take on user accounts. You can tag both “Can add user” and “Can delete user” with `authentication`, then click that tag to see those permissions together.
+
+A comma-separated text box works for a few labels. When you edit a whole table, it helps to see each label separately and remove one with a click.
 
 Each tag keeps its color across forms and table rows. Related words share a hue from the [bundled palette](django_tag_editor/static/django_tag_editor/tag-color-hues.js). Other tags get a color from their name.
 
@@ -53,6 +55,10 @@ editor = widget.render("tags", tags)
 ```
 
 Clicking a tag follows `tag_url` with the tag ID appended. Edits send JSON with `tag_name` to add a tag or `tag_id` to remove one. Return `{"success": true}` and include the saved `tag_id` and `tag_name` on addition. Use `editable=False` for read-only rows and check permissions on the server for both actions.
+
+Remove `authentication` from “Can add user” and click the remaining `authentication` tag. The example now shows only the permission to delete a user.
+
+![The permissions table filtered to the remaining authentication tag](docs/images/filtered.png)
 
 For optional autocomplete, install [django-record-picker](https://github.com/ArchiveBox/django-record-picker).
 

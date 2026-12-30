@@ -63,6 +63,8 @@ def test_tags(live_server):
         page.get_by_role("link", name="authentication").click()
         expect(page.get_by_role("row")).to_have_count(1)
         expect(readonly).to_be_visible()
+        if output:
+            page.locator("main").screenshot(path=Path(output) / "filtered.png")
         page.goto(live_server.url)
         page.locator('[data-tag="security"] button').click()
         expect(page.locator("#id_tags")).to_have_value("authentication,users")
