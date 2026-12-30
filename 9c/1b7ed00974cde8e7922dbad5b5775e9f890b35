@@ -1,0 +1,22 @@
+django_tag_editor/__init__.py
+  s_d71044dcd6ecd6::t_1488d95b02c3f5 1-15
+README.md
+  s_d71044dcd6ecd6::t_4cca4f60ca0eb4 100-101
+  s_d71044dcd6ecd6::t_8a3dc0c4c395c4 102-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c1b7ed00974cde8e7922dbad5b5775e9f890b35",
+  "prompts": {},
+  "sessions": {
+    "s_d71044dcd6ecd6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c914-4860-70e0-94b0-24e00c70df5f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
