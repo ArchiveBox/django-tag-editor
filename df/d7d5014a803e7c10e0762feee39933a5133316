@@ -1,0 +1,40 @@
+django_tag_editor/static/django_tag_editor/tag-layout.js
+  s_4d5480e7cb9b7a::t_b822249c3a5966 1-224
+django_tag_editor/static/django_tag_editor/tag-badges.css
+  s_4d5480e7cb9b7a::t_b822249c3a5966 215-284
+django_tag_editor/static/django_tag_editor/admin-tag-merge.js
+  s_4d5480e7cb9b7a::t_b822249c3a5966 1-82
+django_tag_editor/static/django_tag_editor/admin-tag-rename.js
+  s_4d5480e7cb9b7a::t_b822249c3a5966 1-106
+django_tag_editor/widgets.py
+  s_cad17d8a303d4d::t_32b4289bf80695 8,448-452
+  s_4d5480e7cb9b7a::t_b822249c3a5966 151,436-447,453
+README.md
+  s_4d5480e7cb9b7a::t_fa516c0285846d 96
+django_tag_editor/static/django_tag_editor/admin-tag-rename.css
+  s_4d5480e7cb9b7a::t_b822249c3a5966 1-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dfd7d5014a803e7c10e0762feee39933a5133316",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    },
+    "s_cad17d8a303d4d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b8f0-2d54-7941-b96e-44ff959da85f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
