@@ -427,6 +427,7 @@ class InlineTagEditorWidget(TagEditorWidget):
         readonly_class = "" if self.editable else " readonly"
         html = (
             f'<span id="{widget_id}_container" class="tag-editor-inline{readonly_class}" '
+            f'data-object-id="{self._escape(self.object_id)}" '
             f'data-add-url="{self._escape(self.add_url)}" data-remove-url="{self._escape(self.remove_url)}" '
             f'data-tag-url="{self._escape(self.tag_url)}" data-readonly="{int(not self.editable)}">'
             f'<span id="{widget_id}_pills" class="tag-pills-inline">{"".join(pills)}</span>{input_html}</span>'

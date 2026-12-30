@@ -47,6 +47,13 @@
         container.insertBefore(pill, next || null);
     }
 
+    function saveTag(el, url, data) {
+        // Some APIs take the object ID in the body and require their own auth header.
+        const headers = buildApiHeaders();
+        el.dispatchEvent(new CustomEvent('tag-request', { bubbles: true, detail: { url, headers, data } }));
+        return fetch(url, { method: 'POST', headers, body: JSON.stringify(data) });
+    }
+
     function addTag(el, tagName) {
         tagName = String(tagName || '').trim();
         if (!tagName) return;
@@ -56,13 +63,7 @@
         });
         if (exists) return;
 
-        fetch(el.dataset.addUrl, {
-            method: 'POST',
-            headers: buildApiHeaders(),
-            body: JSON.stringify({
-                tag_name: tagName
-            })
-        })
+        saveTag(el, el.dataset.addUrl, { tag_name: tagName })
         .then(function(response) { return response.json(); })
         .then(function(data) {
             if (data.success) {
@@ -75,13 +76,7 @@
     }
 
     function removeTag(el, tagId) {
-        fetch(el.dataset.removeUrl, {
-            method: 'POST',
-            headers: buildApiHeaders(),
-            body: JSON.stringify({
-                tag_id: tagId
-            })
-        })
+        saveTag(el, el.dataset.removeUrl, { tag_id: tagId })
         .then(function(response) { return response.json(); })
         .then(function(data) {
             if (data.success) {
