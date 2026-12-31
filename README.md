@@ -6,7 +6,7 @@
 
 🏷️ Edit tags in a Django form or directly in a table. Save the whole form at once or save individual changes as you edit several rows. Each tag keeps the same color across views, making shared labels easy to spot.
 
-![Tagging Django with python, shortlist and web](docs/images/tags.png)
+![Tagging Django with python, shortlist and web](https://raw.githubusercontent.com/ArchiveBox/django-tag-editor/main/docs/images/tags.png)
 
 1. **Install**
 
@@ -31,7 +31,7 @@
        tags = forms.CharField(required=False, widget=TagEditorWidget())
    ```
 
-4. **[Form template](tests/templates/tags.html)**
+4. **[Form template](https://github.com/ArchiveBox/django-tag-editor/blob/main/tests/templates/tags.html)**
 
    ```html
    {{ form.media }}
@@ -51,11 +51,11 @@ flowchart LR
 
 - **Enter**, **Space** or **comma** adds a tag. **Backspace** in an empty input removes the last tag.
 - `form.cleaned_data["tags"]` contains the validated names as comma-separated text.
-- Related words share a hue from the [bundled palette](django_tag_editor/static/django_tag_editor/tag-color-hues.js).
+- Related words share a hue from the [bundled palette](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/static/django_tag_editor/tag-color-hues.js).
 
-![Django and Flask share the shortlist tag alongside Requests and pytest](docs/images/inline.png)
+![Django and Flask share the shortlist tag alongside Requests and pytest](https://raw.githubusercontent.com/ArchiveBox/django-tag-editor/main/docs/images/inline.png)
 
-1. **`views.py` · optional [inline editing](tests/urls.py)**
+1. **`views.py` · optional [inline editing](https://github.com/ArchiveBox/django-tag-editor/blob/main/tests/urls.py)**
 
    ```python
    from django_tag_editor.widgets import InlineTagEditorWidget
@@ -82,7 +82,7 @@ flowchart LR
 - `editable=False` hides editing controls. Both endpoints must check permissions.
 - `tag_url` links each tag to a filtered view by appending the tag ID.
 
-![The shortlist after removing Flask](docs/images/filtered.png)
+![The shortlist after removing Flask](https://raw.githubusercontent.com/ArchiveBox/django-tag-editor/main/docs/images/filtered.png)
 
 - **Optional autocomplete** · [django-record-picker](https://github.com/ArchiveBox/django-record-picker)
   - `settings.py` · `INSTALLED_APPS += ["django_record_picker"]`
@@ -101,13 +101,13 @@ flowchart LR
 
 ### `add_url` and `remove_url`
 
-Give each editable row its own [POST routes](tests/urls.py). Include the widget's media and `{% csrf_token %}`
-in the [page template](tests/templates/tags.html). Check access to the record before saving.
+Give each editable row its own [POST routes](https://github.com/ArchiveBox/django-tag-editor/blob/main/tests/urls.py). Include the widget's media and `{% csrf_token %}`
+in the [page template](https://github.com/ArchiveBox/django-tag-editor/blob/main/tests/templates/tags.html). Check access to the record before saving.
 
 - `add_url` receives JSON with `tag_name`. Return `success`, `tag_id` and `tag_name` for the saved tag.
 - `remove_url` receives JSON with `tag_id`. Return `success` after removing the association.
 
-The [inline editor](django_tag_editor/static/django_tag_editor/admin-inline-tags.js) updates the row when `success` is true.
+The [inline editor](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/static/django_tag_editor/admin-inline-tags.js) updates the row when `success` is true.
 
 ### `autocomplete_url`
 
@@ -116,7 +116,7 @@ For clickable tags, set `tag_url` to a filter URL ending in `?tag=`. The editor 
 
 ### `TagEditorWidget`
 
-[`from django_tag_editor.widgets import TagEditorWidget`](django_tag_editor/widgets.py#L14)
+[`from django_tag_editor.widgets import TagEditorWidget`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/widgets.py#L14)
 
 Use this widget on a Django text field to edit colored tags in a form.
 
@@ -132,7 +132,7 @@ TagEditorWidget(
 
 ### `InlineTagEditorWidget`
 
-[`from django_tag_editor.widgets import InlineTagEditorWidget`](django_tag_editor/widgets.py#L367)
+[`from django_tag_editor.widgets import InlineTagEditorWidget`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/widgets.py#L367)
 
 Use one editor per table row to save changes without submitting a form.
 
