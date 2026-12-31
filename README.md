@@ -4,7 +4,12 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-🏷️ Edit tags in a Django form or directly in a table. Save the whole form at once or save individual changes as you edit several rows. Each tag keeps the same color across views, making shared labels easy to spot.
+🏷️ **Add, remove and reuse tags in Django forms and tables.** Editors can label several records on one page, then click a tag to see everything that shares it.
+
+- **Form editing** collects the names in one field and saves them together. The editor ignores duplicate names, including differences in capitalization.
+- **Inline editing** saves each change on its own row. Choose which records are editable and which show read-only tags.
+- **Suggestions** help people reuse existing names. Each tag keeps a consistent color across views.
+- **Admin controls** let staff rename a tag in place or select tags to merge through your admin action.
 
 ![Tagging Django with python, shortlist and web](https://raw.githubusercontent.com/ArchiveBox/django-tag-editor/main/docs/images/tags.png)
 
@@ -42,18 +47,11 @@
    </form>
    ```
 
-```mermaid
-flowchart LR
-    A["Tag name"] --> B["Stable color"]
-    B --> C["Form field"]
-    B --> D["Inline editor"]
-```
-
-- **Enter**, **Space** or **comma** adds a tag. **Backspace** in an empty input removes the last tag.
-- `form.cleaned_data["tags"]` contains the validated names as comma-separated text.
+- Add tags with **Enter**, **Space** or **comma**. Paste a comma-separated list and save it in one step. Press **Backspace** in an empty input to remove the last tag.
+- `form.cleaned_data["tags"]` contains comma-separated text such as `python,shortlist,web`. [Save the names with django-taggit](https://github.com/ArchiveBox/django-tag-editor/blob/main/tests/urls.py).
 - Related words share a hue from the [bundled palette](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/static/django_tag_editor/tag-color-hues.js).
 
-![Django and Flask share the shortlist tag alongside Requests and pytest](https://raw.githubusercontent.com/ArchiveBox/django-tag-editor/main/docs/images/inline.png)
+![Django has read-only tags. Flask, Requests and pytest have inline add and remove controls.](https://raw.githubusercontent.com/ArchiveBox/django-tag-editor/main/docs/images/inline.png)
 
 1. **`views.py` · optional [inline editing](https://github.com/ArchiveBox/django-tag-editor/blob/main/tests/urls.py)**
 
@@ -77,9 +75,7 @@ flowchart LR
    {{ editor }}
    ```
 
-- `add_url` receives JSON with `tag_name`. Return `{"success": true, "tag_id": 1, "tag_name": "python"}` with the saved ID and name.
-- `remove_url` receives `tag_id`. Return `{"success": true}` after removal.
-- `editable=False` hides editing controls. Both endpoints must check permissions.
+- Pass tag objects with a name and primary key for editable rows. With `editable=False`, you can also pass a list of names.
 - `tag_url` links each tag to a filtered view by appending the tag ID.
 
 ![The shortlist after removing Flask](https://raw.githubusercontent.com/ArchiveBox/django-tag-editor/main/docs/images/filtered.png)
@@ -90,10 +86,13 @@ flowchart LR
   - The endpoint receives `q` and returns `choices` with `id` and `name` for each match.
 
   ```sh
-  uv add git+https://github.com/ArchiveBox/django-record-picker.git
+  uv add django-record-picker
   ```
 
 [Django widgets](https://docs.djangoproject.com/en/5.2/ref/forms/widgets/) · django-taggit ([PyPI](https://pypi.org/project/django-taggit/), [GitHub](https://github.com/django-commons/django-taggit))
+
+- **Rename** · [Render a pencil beside a tag name](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/core/admin_tags.py) with `tag_rename_input` and the [rename controls](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/static/django_tag_editor/admin-tag-rename.js). Enter posts the new name. Escape cancels.
+- **Merge** · [Use a single name field](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/templates/admin/core/tag/native_change_list.html) with `TagEditorWidget(single_name=True)` and the [merge controls](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/static/django_tag_editor/admin-tag-merge.js). The editor confirms the selection for your `merge_tags` action and closes if the selection changes.
 
 ## API Reference
 
@@ -120,14 +119,14 @@ For clickable tags, set `tag_url` to a filter URL ending in `?tag=`. The editor 
 
 Use this widget on a Django text field to edit colored tags in a form.
 
-Django displays the current tag names. As tags change, the browser updates a comma-separated field that your form
-validates and saves on submit. Set `autocomplete_url` for suggestions or `create_url` to save new tags as they are added.
+- Start with tag objects, a list of names or comma-separated text. Pass `queryset` to look up names from IDs.
+- Set `autocomplete_url` for suggestions. Set `create_url` to post each new name as JSON, for example `{"name": "shortlist"}`.
+- Add `create_redirect` to open a search for the saved tag. The creation view returns `success` and `tag_name`.
+
+Open the filtered list after creating a tag.
 
 ```python
-TagEditorWidget(
-    attrs=None, *, queryset=None, autocomplete_url=None, create_url=None,
-    create_redirect=None, single_name=False,
-)
+widget = TagEditorWidget(create_url="/tags/create/", create_redirect="/tags/")
 ```
 
 ### `InlineTagEditorWidget`
@@ -139,9 +138,9 @@ Use one editor per table row to save changes without submitting a form.
 Pass the record's `object_id` and render its current tags. The browser posts a tag name to `add_url` or a tag ID to
 `remove_url`. Your views check permissions and save each change. Set `editable=False` for a read-only row.
 
+Read-only rows can still link to a filtered list.
+
 ```python
-InlineTagEditorWidget(
-    attrs=None, *, object_id=None, editable=True, add_url=None,
-    remove_url=None, tag_url=None, autocomplete_url=None,
-)
+widget = InlineTagEditorWidget(object_id=record.pk, editable=False, tag_url="?tag=")
+editor = widget.render("tags", tags)
 ```
