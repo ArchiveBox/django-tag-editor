@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12'",
@@ -61,10 +61,14 @@ wheels = [
 [[package]]
 name = "django-record-picker"
 version = "0.1.0"
-source = { git = "https://github.com/ArchiveBox/django-record-picker.git?rev=ca40150b1eb32b855f083a8f40b760204b4f424c#ca40150b1eb32b855f083a8f40b760204b4f424c" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django", version = "5.2.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "django", version = "6.1.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d2/11/ac055683d13dd9ea3e5a57c8b33f8109415f89cec5aef05f70cd82d94164/django_record_picker-0.1.0.tar.gz", hash = "sha256:cfd99e9e856cf69fe41d7a55d1b14bd044fa3e6460f59ad9b9b5a64dcc27565c", size = 12211, upload-time = "2026-12-30T10:40:33.842Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/32/d7/4567f5f3408accc878e53ca0e297bd85116473754af06dafe4e95a123b35/django_record_picker-0.1.0-py3-none-any.whl", hash = "sha256:dafd879ff7c01da504fb940a95c4c066411a5fa0cb00e7d5240a63e7dd520820", size = 15796, upload-time = "2026-12-30T10:40:33.022Z" },
 ]
 
 [[package]]
@@ -91,7 +95,7 @@ requires-dist = [{ name = "django", specifier = ">=5.2" }]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "django-record-picker", git = "https://github.com/ArchiveBox/django-record-picker.git?rev=ca40150b1eb32b855f083a8f40b760204b4f424c" },
+    { name = "django-record-picker", specifier = ">=0.1.0" },
     { name = "django-taggit" },
     { name = "playwright" },
     { name = "pytest", specifier = ">=8" },

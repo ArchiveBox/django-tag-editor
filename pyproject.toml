@@ -14,7 +14,7 @@ dependencies = [
 Source = "https://github.com/ArchiveBox/django-tag-editor"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff", "pytest-django", "playwright", "django-taggit", "django-record-picker"]
+dev = ["pytest>=8", "ruff", "pytest-django", "playwright", "django-taggit", "django-record-picker>=0.1.0"]
 
 [build-system]
 requires = ["uv_build>=0.11.11,<0.14.0"]
@@ -29,6 +29,3 @@ line-length = 140
 [tool.pytest.ini_options]
 pythonpath = ["tests"]
 DJANGO_SETTINGS_MODULE = "settings"
-
-[tool.uv.sources]
-django-record-picker = { git = "https://github.com/ArchiveBox/django-record-picker.git", rev = "ca40150b1eb32b855f083a8f40b760204b4f424c" }
