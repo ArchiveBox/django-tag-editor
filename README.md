@@ -140,7 +140,7 @@ Open the filtered list after creating a tag.
 widget = TagEditorWidget(create_url="/tags/create/", create_redirect="/tags/")
 ```
 
-```python
+```text
 TagEditorWidget(
     attrs=None, *, queryset=None, autocomplete_url=None, create_url=None,
     create_redirect=None, single_name=False,
@@ -164,7 +164,7 @@ widget = InlineTagEditorWidget(object_id=record.pk, editable=False, tag_url="?ta
 editor = widget.render("tags", tags)
 ```
 
-```python
+```text
 InlineTagEditorWidget(
     attrs=None, *, object_id=None, editable=True, add_url=None,
     remove_url=None, tag_url=None, autocomplete_url=None,
