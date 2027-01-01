@@ -4,12 +4,12 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-🏷️ **Add, remove and reuse tags in Django forms and tables.** Editors can label several records on one page, then click a tag to see everything that shares it.
+🏷️ **Add, remove and organize tags directly in Django forms and tables.**
 
-- **Form editing** collects the names in one field and saves them together. The editor ignores duplicate names, including differences in capitalization.
-- **Inline editing** saves each change on its own row. Choose which records are editable and which show read-only tags.
-- **Suggestions** help people reuse existing names. Each tag keeps a consistent color across views.
-- **Admin controls** let staff rename a tag in place or select tags to merge through your admin action.
+- Reuse existing tags with autocomplete.
+- Paste several tags at once.
+- Identify tags by color and click to see matching records.
+- Rename tags and merge duplicates in Django admin.
 
 ![Tagging Django with python, shortlist and web](https://raw.githubusercontent.com/ArchiveBox/django-tag-editor/main/docs/images/tags.png)
 
@@ -47,8 +47,8 @@
    </form>
    ```
 
-- Add tags with **Enter**, **Space** or **comma**. Paste a comma-separated list and save it in one step. Press **Backspace** in an empty input to remove the last tag.
-- `form.cleaned_data["tags"]` contains comma-separated text such as `python,shortlist,web`. [Save the names with django-taggit](https://github.com/ArchiveBox/django-tag-editor/blob/main/tests/urls.py).
+- **Enter**, **Space** or **comma** adds a tag. **Backspace** in an empty field removes the last tag.
+- `form.cleaned_data["tags"]` contains comma-separated names. [Save the names with django-taggit](https://github.com/ArchiveBox/django-tag-editor/blob/main/tests/urls.py).
 - Related words share a hue from the [bundled palette](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/static/django_tag_editor/tag-color-hues.js).
 
 ![Django has read-only tags. Flask, Requests and pytest have inline add and remove controls.](https://raw.githubusercontent.com/ArchiveBox/django-tag-editor/main/docs/images/inline.png)
@@ -75,7 +75,7 @@
    {{ editor }}
    ```
 
-- Pass tag objects with a name and primary key for editable rows. With `editable=False`, you can also pass a list of names.
+- Pass tag objects with a name and primary key for editable rows. For read-only rows, pass a list of names and `editable=False`.
 - `tag_url` links each tag to a filtered view by appending the tag ID.
 
 ![The shortlist after removing Flask](https://raw.githubusercontent.com/ArchiveBox/django-tag-editor/main/docs/images/filtered.png)
@@ -92,7 +92,7 @@
 [Django widgets](https://docs.djangoproject.com/en/5.2/ref/forms/widgets/) · django-taggit ([PyPI](https://pypi.org/project/django-taggit/), [GitHub](https://github.com/django-commons/django-taggit))
 
 - **Rename** · [Render a pencil beside a tag name](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/core/admin_tags.py) with `tag_rename_input` and the [rename controls](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/static/django_tag_editor/admin-tag-rename.js). Enter posts the new name. Escape cancels.
-- **Merge** · [Use a single name field](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/templates/admin/core/tag/native_change_list.html) with `TagEditorWidget(single_name=True)` and the [merge controls](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/static/django_tag_editor/admin-tag-merge.js). The editor confirms the selection for your `merge_tags` action and closes if the selection changes.
+- **Merge** · [Use a single name field](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/templates/admin/core/tag/native_change_list.html) with `TagEditorWidget(single_name=True)` and the [merge controls](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/static/django_tag_editor/admin-tag-merge.js).
 
 ## API Reference
 
@@ -136,7 +136,7 @@ widget = TagEditorWidget(create_url="/tags/create/", create_redirect="/tags/")
 Use one editor per table row to save changes without submitting a form.
 
 Pass the record's `object_id` and render its current tags. The browser posts a tag name to `add_url` or a tag ID to
-`remove_url`. Your views check permissions and save each change. Set `editable=False` for a read-only row.
+`remove_url`. The Django views check permissions and save each change. Set `editable=False` for a read-only row.
 
 Read-only rows can still link to a filtered list.
 
