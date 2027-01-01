@@ -96,7 +96,7 @@
 
 ## API Reference
 
-[`add_url` and `remove_url`](#add_url-and-remove_url) · [`autocomplete_url`](#autocomplete_url) · [`tag_color_style`](#tag_color_style) · [`TagEditorWidget`](#tageditorwidget) · [`InlineTagEditorWidget`](#inlinetageditorwidget)
+[`add_url` and `remove_url`](#add_url-and-remove_url) · [`autocomplete_url`](#autocomplete_url) · [`tag_color_style`](#tag_color_style) · [`TagEditorWidget`](#tageditorwidget) · [`InlineTagEditorWidget`](#inlinetageditorwidget) · [`tag_rename_input`](#tag_rename_input)
 
 ### `add_url` and `remove_url`
 
@@ -118,7 +118,7 @@ For clickable tags, set `tag_url` to a filter URL ending in `?tag=`. The editor 
 
 [`from django_tag_editor.tag_colors import tag_color_style`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/tag_colors.py#L23)
 
-```text
+```python
 def tag_color_style(name: str) -> str: ...
 ```
 
@@ -129,14 +129,13 @@ tag name in exported pages and Django templates to match the editor’s light an
 
 [`from django_tag_editor.widgets import TagEditorWidget`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/widgets.py#L14)
 
-```text
+```python
 class TagEditorWidget(forms.Widget):
     @property
     def media(self): ...
-    def __init__(
-        self, attrs=None, *, queryset=None, autocomplete_url=None, create_url=None,
-        create_redirect=None, single_name=False,
-    ): ...
+
+    def __init__(self, attrs=None, *, queryset=None, autocomplete_url=None, create_url=None, create_redirect=None, single_name=False): ...
+
     def render(self, name, value, attrs=None, renderer=None): ...
 ```
 
@@ -157,12 +156,12 @@ widget = TagEditorWidget(create_url="/tags/create/", create_redirect="/tags/")
 
 [`from django_tag_editor.widgets import InlineTagEditorWidget`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/widgets.py#L375)
 
-```text
+```python
 class InlineTagEditorWidget(TagEditorWidget):
     def __init__(
-        self, attrs=None, *, object_id=None, editable=True, add_url=None,
-        remove_url=None, tag_url=None, autocomplete_url=None,
+        self, attrs=None, *, object_id=None, editable=True, add_url=None, remove_url=None, tag_url=None, autocomplete_url=None
     ): ...
+
     def render(self, name, value, attrs=None, renderer=None): ...
 ```
 
@@ -177,4 +176,12 @@ Read-only rows can still link to a filtered list.
 ```python
 widget = InlineTagEditorWidget(object_id=record.pk, editable=False, tag_url="?tag=")
 editor = widget.render("tags", tags)
+```
+
+### `tag_rename_input`
+
+[`from django_tag_editor.widgets import tag_rename_input`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/widgets.py#L454)
+
+```python
+def tag_rename_input(name, change_url, rename_url, max_length): ...
 ```
