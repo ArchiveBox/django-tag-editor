@@ -118,14 +118,27 @@ For clickable tags, set `tag_url` to a filter URL ending in `?tag=`. The editor 
 
 [`from django_tag_editor.tag_colors import tag_color_style`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/tag_colors.py#L23)
 
+```text
+def tag_color_style(name: str) -> str: ...
+```
+
 Return the CSS properties `--tag-bg`, `--tag-border` and `--tag-fg` for a badge. Supply the same
 tag name in exported pages and Django templates to match the editor’s light and dark colors.
-
-`tag_color_style(name: str) -> str`
 
 ### `TagEditorWidget`
 
 [`from django_tag_editor.widgets import TagEditorWidget`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/widgets.py#L14)
+
+```text
+class TagEditorWidget(forms.Widget):
+    @property
+    def media(self): ...
+    def __init__(
+        self, attrs=None, *, queryset=None, autocomplete_url=None, create_url=None,
+        create_redirect=None, single_name=False,
+    ): ...
+    def render(self, name, value, attrs=None, renderer=None): ...
+```
 
 Use this widget on a Django text field to edit colored tags in a form.
 
@@ -140,16 +153,18 @@ Open the filtered list after creating a tag.
 widget = TagEditorWidget(create_url="/tags/create/", create_redirect="/tags/")
 ```
 
-```text
-TagEditorWidget(
-    attrs=None, *, queryset=None, autocomplete_url=None, create_url=None,
-    create_redirect=None, single_name=False,
-)
-```
-
 ### `InlineTagEditorWidget`
 
 [`from django_tag_editor.widgets import InlineTagEditorWidget`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/widgets.py#L375)
+
+```text
+class InlineTagEditorWidget(TagEditorWidget):
+    def __init__(
+        self, attrs=None, *, object_id=None, editable=True, add_url=None,
+        remove_url=None, tag_url=None, autocomplete_url=None,
+    ): ...
+    def render(self, name, value, attrs=None, renderer=None): ...
+```
 
 Use one editor per table row to save changes without submitting a form.
 
@@ -162,11 +177,4 @@ Read-only rows can still link to a filtered list.
 ```python
 widget = InlineTagEditorWidget(object_id=record.pk, editable=False, tag_url="?tag=")
 editor = widget.render("tags", tags)
-```
-
-```text
-InlineTagEditorWidget(
-    attrs=None, *, object_id=None, editable=True, add_url=None,
-    remove_url=None, tag_url=None, autocomplete_url=None,
-)
 ```
