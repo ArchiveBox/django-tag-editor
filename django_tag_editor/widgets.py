@@ -14,8 +14,16 @@ from .tag_colors import tag_color_style
 class TagEditorWidget(forms.Widget):
     """Use this widget on a Django text field to edit colored tags in a form.
 
-    Django displays the current tag names. As tags change, the browser updates a comma-separated field that your form
-    validates and saves on submit. Set `autocomplete_url` for suggestions or `create_url` to save new tags as they are added.
+    - Start with tag objects, a list of names or comma-separated text. Pass `queryset` to look up names from IDs.
+    - Set `autocomplete_url` for suggestions. Set `create_url` to post each new name as JSON, for example
+      `{"name": "shortlist"}`.
+    - Add `create_redirect` to open a search for the saved tag. The creation view returns `success` and `tag_name`.
+
+    Open the filtered list after creating a tag.
+
+    ```python
+    widget = TagEditorWidget(create_url="/tags/create/", create_redirect="/tags/")
+    ```
     """
 
     template_name = ""  # We render manually
@@ -367,8 +375,16 @@ class TagEditorWidget(forms.Widget):
 class InlineTagEditorWidget(TagEditorWidget):
     """Use one editor per table row to save changes without submitting a form.
 
-    Pass the record's `object_id` and render its current tags. The browser posts a tag name to `add_url` or a tag ID to
-    `remove_url`. Your views check permissions and save each change. Set `editable=False` for a read-only row.
+    Pass the record's `object_id` and render its current tags. The browser posts a tag name to `add_url` or a tag
+    ID to
+    `remove_url`. The Django views check permissions and save each change. Set `editable=False` for a read-only row.
+
+    Read-only rows can still link to a filtered list.
+
+    ```python
+    widget = InlineTagEditorWidget(object_id=record.pk, editable=False, tag_url="?tag=")
+    editor = widget.render("tags", tags)
+    ```
     """
 
     class Media:

@@ -96,7 +96,7 @@
 
 ## API Reference
 
-[`add_url` and `remove_url`](#add_url-and-remove_url) · [`autocomplete_url`](#autocomplete_url) · [`TagEditorWidget`](#tageditorwidget) · [`InlineTagEditorWidget`](#inlinetageditorwidget)
+[`add_url` and `remove_url`](#add_url-and-remove_url) · [`autocomplete_url`](#autocomplete_url) · [`tag_color_style`](#tag_color_style) · [`TagEditorWidget`](#tageditorwidget) · [`InlineTagEditorWidget`](#inlinetageditorwidget)
 
 ### `add_url` and `remove_url`
 
@@ -110,8 +110,18 @@ The [inline editor](https://github.com/ArchiveBox/django-tag-editor/blob/main/dj
 
 ### `autocomplete_url`
 
-The picker sends a GET request with the typed text in `q`. Return a JSON object with `choices`, each with an `id` and a `name`.
+The picker sends a GET request with the typed text in `q`. Return a JSON object with `choices`, each with an
+`id` and a `name`.
 For clickable tags, set `tag_url` to a filter URL ending in `?tag=`. The editor appends the tag ID.
+
+### `tag_color_style`
+
+[`from django_tag_editor.tag_colors import tag_color_style`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/tag_colors.py#L23)
+
+Return the CSS properties `--tag-bg`, `--tag-border` and `--tag-fg` for a badge. Supply the same
+tag name in exported pages and Django templates to match the editor’s light and dark colors.
+
+`tag_color_style(name: str) -> str`
 
 ### `TagEditorWidget`
 
@@ -120,7 +130,8 @@ For clickable tags, set `tag_url` to a filter URL ending in `?tag=`. The editor 
 Use this widget on a Django text field to edit colored tags in a form.
 
 - Start with tag objects, a list of names or comma-separated text. Pass `queryset` to look up names from IDs.
-- Set `autocomplete_url` for suggestions. Set `create_url` to post each new name as JSON, for example `{"name": "shortlist"}`.
+- Set `autocomplete_url` for suggestions. Set `create_url` to post each new name as JSON, for example
+  `{"name": "shortlist"}`.
 - Add `create_redirect` to open a search for the saved tag. The creation view returns `success` and `tag_name`.
 
 Open the filtered list after creating a tag.
@@ -129,13 +140,21 @@ Open the filtered list after creating a tag.
 widget = TagEditorWidget(create_url="/tags/create/", create_redirect="/tags/")
 ```
 
+```python
+TagEditorWidget(
+    attrs=None, *, queryset=None, autocomplete_url=None, create_url=None,
+    create_redirect=None, single_name=False,
+)
+```
+
 ### `InlineTagEditorWidget`
 
-[`from django_tag_editor.widgets import InlineTagEditorWidget`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/widgets.py#L367)
+[`from django_tag_editor.widgets import InlineTagEditorWidget`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/widgets.py#L375)
 
 Use one editor per table row to save changes without submitting a form.
 
-Pass the record's `object_id` and render its current tags. The browser posts a tag name to `add_url` or a tag ID to
+Pass the record's `object_id` and render its current tags. The browser posts a tag name to `add_url` or a tag
+ID to
 `remove_url`. The Django views check permissions and save each change. Set `editable=False` for a read-only row.
 
 Read-only rows can still link to a filtered list.
@@ -143,4 +162,11 @@ Read-only rows can still link to a filtered list.
 ```python
 widget = InlineTagEditorWidget(object_id=record.pk, editable=False, tag_url="?tag=")
 editor = widget.render("tags", tags)
+```
+
+```python
+InlineTagEditorWidget(
+    attrs=None, *, object_id=None, editable=True, add_url=None,
+    remove_url=None, tag_url=None, autocomplete_url=None,
+)
 ```

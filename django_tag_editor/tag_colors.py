@@ -23,6 +23,9 @@ def _hash_hue(text: str) -> int:
 def tag_color_style(name: str) -> str:
     # Keep the trim, lowercase and Unicode-code-point hash in sync with
     # tag-colors.js, which also colors unsaved tags in the browser.
+    """Return the CSS properties `--tag-bg`, `--tag-border` and `--tag-fg` for a badge. Supply the same
+    tag name in exported pages and Django templates to match the editor’s light and dark colors.
+    """
     normalized = (name or "").strip().lower()
     hue = _hash_hue(normalized)
     hues = _semantic_hues()
