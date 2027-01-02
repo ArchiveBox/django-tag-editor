@@ -1,0 +1,23 @@
+tests/test_tag_editor.py
+  s_36eb0738ffa2cf::t_6cf1cf3869d1b6 30,52
+django_tag_editor/widgets.py
+  s_36eb0738ffa2cf::t_6cf1cf3869d1b6 111,285,426,440
+django_tag_editor/static/django_tag_editor/admin-inline-tags.js
+  s_36eb0738ffa2cf::t_6cf1cf3869d1b6 39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "56d856eb07043825da439342743b310357748a7b",
+  "prompts": {},
+  "sessions": {
+    "s_36eb0738ffa2cf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d365-7602-7a30-b31c-eb0db888451a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
