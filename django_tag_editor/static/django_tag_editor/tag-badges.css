@@ -173,7 +173,7 @@ body.change-list #changelist .actions .tag-editor-container {
     box-shadow: 0 4px 16px #0002;
     /* The editor and its two actions form one control. Put the keyboard
        focus indicator on its edge instead of clipping it inside the input. */
-    &:has(input:focus) { border-color: var(--archivebox-accent, #862447); }
+    &:focus-within { border-color: var(--archivebox-accent, #862447); }
     & input { outline: none; box-shadow: none; border: 0; padding: 0; }
 }
 #content #changelist #changelist-form .actions .actions-tags-with-buttons .tag-editor-container {
@@ -217,7 +217,7 @@ body.change-list #content .tag-list-create .tag-inline-input {
     margin: 0;
     min-height: var(--tool-height, 40px);
     padding: 0 10px;
-    border: 1px solid light-dark(#cbd5e1, var(--line));
+    border: 1px solid light-dark(#cbd5e1, var(--line, #64748b));
     border-radius: 8px;
 }
 body.change-list #content .tag-list-create .tag-inline-input:focus { border-color: var(--archivebox-accent, #a51c50); }
