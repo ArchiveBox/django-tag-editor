@@ -180,7 +180,7 @@ editor = widget.render("tags", tags)
 
 ### `tag_rename_input`
 
-[`from django_tag_editor.widgets import tag_rename_input`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/widgets.py#L455)
+[`from django_tag_editor.widgets import tag_rename_input`](https://github.com/ArchiveBox/django-tag-editor/blob/main/django_tag_editor/widgets.py#L457)
 
 ```python
 def tag_rename_input(name, change_url, rename_url, max_length): ...
