@@ -155,3 +155,12 @@
         init();
     }
 })();
+
+// The form can be replaced by streamed results. Let the browser focus
+// the field as it opens. A queued toggle event can steal focus back after
+// the user has already moved to a row editor.
+document.addEventListener('beforetoggle', event => {
+    if (event.newState === 'open' && event.target.matches('.actions-tags-with-buttons')) {
+        event.target.querySelector('.tag-inline-input')?.setAttribute('autofocus', '');
+    }
+}, true);

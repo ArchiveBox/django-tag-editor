@@ -146,6 +146,137 @@ body.change-list #changelist .actions .tag-editor-container {
     font-size: 11px;
 }
 
+#content #changelist #changelist-form .actions .actions-tags-with-buttons {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid;
+    box-sizing: border-box;
+    height: var(--action-control-height, 34px);
+    grid-template-columns: minmax(0, 1fr) repeat(2, var(--action-control-height, 34px));
+    align-items: stretch;
+    background: var(--body-bg, #fff);
+    border-color: var(--border-color, #d0d5dd);
+    border-radius: 6px;
+}
+#content #changelist #changelist-form .actions .actions-tags-with-buttons:popover-open {
+    display: grid !important;
+    position-area: bottom;
+    width: min(360px, 100vw - 12px);
+    margin: 4px auto;
+    /* The tag button sits above the first checkbox on phones. Leave the
+       checkbox column exposed so the selection can still be changed. */
+    @media (max-width: 767px) {
+        width: calc(100vw - 46px);
+        margin-inline: 40px 6px;
+    }
+    padding: 0;
+    box-shadow: 0 4px 16px #0002;
+    /* The editor and its two actions form one control. Put the keyboard
+       focus indicator on its edge instead of clipping it inside the input. */
+    &:focus-within { border-color: var(--archivebox-accent, #862447); }
+    & input { outline: none; box-shadow: none; border: 0; padding: 0; }
+}
+#content #changelist #changelist-form .actions .actions-tags-with-buttons .tag-editor-container {
+    max-width: none;
+    width: auto;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 12px !important;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    flex-wrap: nowrap;
+}
+#content #changelist #changelist-form .actions .actions-tags-with-buttons .button { height: auto; min-height: 0; width: var(--action-control-height, 34px); min-width: var(--action-control-height, 34px); border-width: 0 0 0 1px; border-radius: 0; padding: 7px; }
+#content #changelist #changelist-form .actions .actions-tags-with-buttons .button:last-child { border-radius: 0 5px 5px 0; }
+/* The standalone tag creator is separate from the selected-row action form. */
+body.change-list #content #changelist #toolbar .changelist-toolbar-row:has(.tag-list-create) {
+    & .tag-list-create { order: 1; flex: 0 1 min(200px, 45%); }
+    align-items: center;
+}
+body.change-list #changelist:has(.action-summary-has-selection) .tag-list-create { display: none; }
+body.change-list .tag-list-create { min-width: 0; position: relative; }
+body.change-list .tag-list-create .tag-editor-container,
+body.change-list #content .tag-list-create .tag-inline-input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+/* Only the input needs a border. The generic editor also wraps tag pills,
+   which the standalone creator never displays. */
+body.change-list .tag-list-create .tag-editor-container {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+body.change-list #content .tag-list-create .tag-inline-input {
+    display: block;
+    margin: 0;
+    min-height: var(--tool-height, 40px);
+    padding: 0 10px;
+    border: 1px solid light-dark(#cbd5e1, var(--line, #64748b));
+    border-radius: 8px;
+}
+body.change-list #content .tag-list-create .tag-inline-input:focus { border-color: var(--archivebox-accent, #a51c50); }
+body.change-list .tag-list-create-status:empty { display: none; }
+body.change-list .tag-list-create-status { color: var(--error-fg, #b42318); margin: 4px 0 0; }
+#content #changelist #changelist-form .actions .tag-list-action-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+.tag-merge-action :is([data-tag-merge-open], [data-tag-merge-editor])[hidden] { display: none !important; }
+#content :is(.tag-merge-action, [data-sidebar-tag-merge-form]) input[data-tag-merge-input] {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    color: var(--body-fg);
+    font: inherit;
+}
+@media (max-width: 767px) {
+    body.change-list #content #changelist #toolbar .changelist-toolbar-row .tag-list-create { flex: 1; margin-inline-end: 6px; }
+
+    /* Flatten the two action groups into the same icon row as snapshots.
+       Only the inline merge editor needs a wider row. */
+    body.change-list #content #changelist #changelist-form .actions .action-buttons {
+        & .tag-list-action-group { display: contents; }
+        /* When the icons fit beside search, the editor needs the width of
+           the group. Anchor it below the buttons so typing cannot move them. */
+        &[data-inline] {
+            position: relative;
+            & .tag-merge-action:has([data-tag-merge-editor]:not([hidden])) { display: contents; }
+            & [data-tag-merge-editor]:not([hidden]) {
+                position: absolute;
+                inset: calc(100% + 6px) 0 auto;
+                background: var(--body-bg);
+                z-index: 2;
+            }
+            & [data-tag-merge-input] { width: 100%; max-width: none; box-sizing: border-box; padding-inline: 8px; }
+        }
+        &:not([data-inline]):has([data-tag-merge-editor]:not([hidden])) {
+            flex-wrap: wrap;
+            /* Django's action spans otherwise shrink to zero beside the
+               editor. Keep each action reachable while entering a name. */
+            & .tag-list-action-group > :not(.tag-merge-action) { flex: 1 1 44px; }
+            & .tag-list-action-group > .tag-merge-action {
+                order: 1;
+                flex: 1 0 100%;
+                padding: 6px;
+                box-sizing: border-box;
+            }
+            & [data-tag-merge-input] { box-sizing: border-box; width: 100%; max-width: none; padding: 0 10px; }
+        }
+    }
+}
+
 /* Inline editor for list view - more compact */
 .tag-editor-inline {
     display: inline-flex;
