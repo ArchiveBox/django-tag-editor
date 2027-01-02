@@ -27,6 +27,7 @@ def test_tags(live_server):
         field.fill("Shortlist")
         field.press(",")
         expect(page.locator("#id_tags")).to_have_value("python,shortlist,web")
+        expect(page.get_by_role("button", name="Remove tag web")).to_be_visible()
         field.press("Backspace")
         expect(page.locator("#id_tags")).to_have_value("python,shortlist")
         field.fill("web")
@@ -48,6 +49,7 @@ def test_tags(live_server):
         ]:
             row = page.get_by_role("row").filter(has_text=name)
             inline = row.locator("input")
+            expect(inline).to_have_accessible_name("Add tag")
             for tag in values:
                 inline.fill(tag)
                 if tag == "shortlist":

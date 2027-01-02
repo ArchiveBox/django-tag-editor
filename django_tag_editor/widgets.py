@@ -108,7 +108,7 @@ class TagEditorWidget(forms.Widget):
             pills_html += f'''
                 <span class="tag-pill" data-tag="{self._escape(tag)}" style="{tag_color_style(tag)}">
                     {self._escape(tag)}
-                    <button type="button" class="tag-remove-btn" data-tag-name="{self._escape(tag)}">&times;</button>
+                    <button type="button" class="tag-remove-btn" data-tag-name="{self._escape(tag)}" aria-label="Remove tag {self._escape(tag)}">&times;</button>
                 </span>
             '''
 
@@ -282,6 +282,7 @@ class TagEditorWidget(forms.Widget):
                     removeBtn.type = 'button';
                     removeBtn.className = 'tag-remove-btn';
                     removeBtn.setAttribute('data-tag-name', tag);
+                    removeBtn.setAttribute('aria-label', 'Remove tag ' + tag);
                     removeBtn.innerHTML = '&times;';
                     pill.appendChild(removeBtn);
 
@@ -422,7 +423,7 @@ class InlineTagEditorWidget(TagEditorWidget):
         pills = []
         for label, pk in tags:
             tag_name = self._escape(label)
-            remove_button = '<button type="button" class="tag-remove-btn">&times;</button>' if self.editable else ""
+            remove_button = f'<button type="button" class="tag-remove-btn" aria-label="Remove tag {tag_name}">&times;</button>' if self.editable else ""
             link = f'<span class="tag-link" title="{tag_name}">{tag_name}</span>'
             if self.tag_url and pk is not None:
                 url = self._escape(str(self.tag_url) + quote(str(pk), safe=""))
@@ -436,7 +437,7 @@ class InlineTagEditorWidget(TagEditorWidget):
         if self.editable:
             input_html = (
                 f'<input type="text" id="{widget_id}_input" class="tag-inline-input-sm" list="{widget_id}_datalist" '
-                f'placeholder="+" autocomplete="off" data-1p-ignore data-inline-tag-input="1" {self._suggestions()}>'
+                f'aria-label="Add tag" placeholder="+" autocomplete="off" data-1p-ignore data-inline-tag-input="1" {self._suggestions()}>'
                 f'<datalist id="{widget_id}_datalist"></datalist>'
             )
 

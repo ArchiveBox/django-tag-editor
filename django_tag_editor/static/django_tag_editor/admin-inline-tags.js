@@ -36,6 +36,7 @@
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'tag-remove-btn';
+        remove.setAttribute('aria-label', 'Remove tag ' + name);
         remove.textContent = '×';
         pill.append(link, remove);
 
