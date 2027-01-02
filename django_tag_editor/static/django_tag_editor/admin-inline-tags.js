@@ -155,3 +155,11 @@
         init();
     }
 })();
+
+// The form can be replaced by streamed results. Listen once for the native
+// popover opening so keyboard users can start typing immediately.
+document.addEventListener('toggle', event => {
+    if (event.newState === 'open' && event.target.matches('.actions-tags-with-buttons')) {
+        event.target.querySelector('input:not([type="hidden"])')?.focus();
+    }
+}, true);
