@@ -423,7 +423,9 @@ class InlineTagEditorWidget(TagEditorWidget):
         pills = []
         for label, pk in tags:
             tag_name = self._escape(label)
-            remove_button = f'<button type="button" class="tag-remove-btn" aria-label="Remove tag {tag_name}">&times;</button>' if self.editable else ""
+            remove_button = (
+                f'<button type="button" class="tag-remove-btn" aria-label="Remove tag {tag_name}">&times;</button>' if self.editable else ""
+            )
             link = f'<span class="tag-link" title="{tag_name}">{tag_name}</span>'
             if self.tag_url and pk is not None:
                 url = self._escape(str(self.tag_url) + quote(str(pk), safe=""))
