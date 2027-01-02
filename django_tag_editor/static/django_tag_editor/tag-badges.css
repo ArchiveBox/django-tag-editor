@@ -244,7 +244,20 @@ body.change-list .tag-list-create-status { color: var(--error-fg, #b42318); marg
        Only the inline merge editor needs a wider row. */
     body.change-list #content #changelist #changelist-form .actions .action-buttons {
         & .tag-list-action-group { display: contents; }
-        &:has([data-tag-merge-editor]:not([hidden])) {
+        /* When the icons fit beside search, the editor needs the width of
+           the group. Anchor it below the buttons so typing cannot move them. */
+        &[data-inline] {
+            position: relative;
+            & .tag-merge-action:has([data-tag-merge-editor]:not([hidden])) { display: contents; }
+            & [data-tag-merge-editor]:not([hidden]) {
+                position: absolute;
+                inset: calc(100% + 6px) 0 auto;
+                background: var(--body-bg);
+                z-index: 2;
+            }
+            & [data-tag-merge-input] { width: 100%; max-width: none; box-sizing: border-box; padding-inline: 8px; }
+        }
+        &:not([data-inline]):has([data-tag-merge-editor]:not([hidden])) {
             flex-wrap: wrap;
             /* Django's action spans otherwise shrink to zero beside the
                editor. Keep each action reachable while entering a name. */
